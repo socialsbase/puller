@@ -61,6 +61,7 @@ dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
 unwrap_used = "warn"
+expect_used = "warn"  # `.expect()` panics just like `unwrap()`; flag for review
 print_stdout = "allow"  # CLI app
 print_stderr = "allow"  # CLI app
 
