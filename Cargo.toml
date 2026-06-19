@@ -61,6 +61,8 @@ dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
 unwrap_used = "warn"
+# Forbid panic-prone direct indexing/slicing (`a[i]`, `&s[a..b]`); prefer `.get()`
+indexing_slicing = "deny"
 print_stdout = "allow"  # CLI app
 print_stderr = "allow"  # CLI app
 
