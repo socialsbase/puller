@@ -317,13 +317,13 @@ mod tests {
     #[test]
     fn test_from_str_custom_empty_domain() {
         let result = "custom:".parse::<ForemInstance>();
-        assert!(result.is_err());
+        result.unwrap_err();
     }
 
     #[test]
     fn test_from_str_unknown() {
         let result = "unknown".parse::<ForemInstance>();
-        assert!(result.is_err());
+        result.unwrap_err();
     }
 
     #[test]
