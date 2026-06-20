@@ -60,6 +60,10 @@ option_if_let_else = "allow"
 dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
+# Discarding a `Result` with `.ok()` silently throws the error away while
+# reading like a successful no-op. Deny it so intentional discards must be
+# written as `let _ = ...`, which is explicit and grep-able.
+unused_result_ok = "deny"
 unwrap_used = "warn"
 print_stdout = "allow"  # CLI app
 print_stderr = "allow"  # CLI app

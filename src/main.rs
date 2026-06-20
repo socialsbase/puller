@@ -193,7 +193,7 @@ async fn run_list(platform: &str, since: Option<String>, exclude_drafts: bool) -
 
 #[tokio::main]
 async fn main() {
-    dotenvy::dotenv().ok();
+    let _ = dotenvy::dotenv();
 
     let cli = Cli::parse();
 
