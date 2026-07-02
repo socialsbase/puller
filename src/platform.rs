@@ -174,7 +174,7 @@ mod tests {
     #[test]
     fn test_from_str_unknown_platform() {
         let result = "facebook".parse::<Platform>();
-        assert!(result.is_err());
+        result.unwrap_err();
     }
 
     #[test]

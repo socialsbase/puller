@@ -61,6 +61,7 @@ dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
 unwrap_used = "warn"
+assertions_on_result_states = "warn"
 print_stdout = "allow"  # CLI app
 print_stderr = "allow"  # CLI app
 
