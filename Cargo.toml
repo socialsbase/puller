@@ -60,6 +60,11 @@ option_if_let_else = "allow"
 dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
+# Forbid explicit `panic!()` in production code: a CLI should surface failures as
+# handled, user-facing errors propagated via `Result`/`?`, not abort with a panic
+# + backtrace. Complements `unwrap_used`/`todo`/`unimplemented` to keep the crash
+# surface explicit and graceful.
+panic = "deny"
 unwrap_used = "warn"
 expect_used = "warn"  # `.expect()` panics just like `unwrap()`; flag for review
 print_stdout = "allow"  # CLI app
