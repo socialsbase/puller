@@ -57,6 +57,7 @@ significant_drop_tightening = "allow"
 option_if_let_else = "allow"
 
 # Cherry-picked restriction lints
+assertions_on_result_states = "warn"
 dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
