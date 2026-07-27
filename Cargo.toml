@@ -57,10 +57,17 @@ significant_drop_tightening = "allow"
 option_if_let_else = "allow"
 
 # Cherry-picked restriction lints
+assertions_on_result_states = "warn"
 dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
+# Forbid explicit `panic!()` in production code: a CLI should surface failures as
+# handled, user-facing errors propagated via `Result`/`?`, not abort with a panic
+# + backtrace. Complements `unwrap_used`/`todo`/`unimplemented` to keep the crash
+# surface explicit and graceful.
+panic = "deny"
 unwrap_used = "warn"
+expect_used = "warn"  # `.expect()` panics just like `unwrap()`; flag for review
 # An `unwrap()`/`expect()` inside a function that already returns `Result`/
 # `Option` is almost always a propagation bug: the error path is in scope, so
 # the value should flow out via `?` instead of panicking the process. This
