@@ -66,6 +66,10 @@ unimplemented = "deny"
 # + backtrace. Complements `unwrap_used`/`todo`/`unimplemented` to keep the crash
 # surface explicit and graceful.
 panic = "deny"
+# Discarding a `Result` with `.ok()` silently throws the error away while
+# reading like a successful no-op. Deny it so intentional discards must be
+# written as `let _ = ...`, which is explicit and grep-able.
+unused_result_ok = "deny"
 unwrap_used = "warn"
 expect_used = "warn"  # `.expect()` panics just like `unwrap()`; flag for review
 print_stdout = "allow"  # CLI app
