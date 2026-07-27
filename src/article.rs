@@ -1,5 +1,3 @@
-use std::fmt::Write;
-
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use url::Url;
@@ -60,13 +58,14 @@ impl PulledArticle {
         output.push_str("---\n");
         output.push_str(&yaml);
 
-        // Add platform ID comment for tracking
-        writeln!(
-            output,
-            "# Platform ID: {}:{}",
+        // Add platform ID comment for tracking. Building the line with
+        // `format!` + `push_str` keeps this infallible: there is no fallible
+        // write to `.expect()`/`.unwrap()` away inside this `Result`-returning
+        // function.
+        output.push_str(&format!(
+            "# Platform ID: {}:{}\n",
             self.platform, self.platform_id
-        )
-        .expect("String write failed");
+        ));
 
         output.push_str("---\n\n");
         output.push_str(&self.body_markdown);

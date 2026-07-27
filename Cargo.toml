@@ -68,6 +68,12 @@ unimplemented = "deny"
 panic = "deny"
 unwrap_used = "warn"
 expect_used = "warn"  # `.expect()` panics just like `unwrap()`; flag for review
+# An `unwrap()`/`expect()` inside a function that already returns `Result`/
+# `Option` is almost always a propagation bug: the error path is in scope, so
+# the value should flow out via `?` instead of panicking the process. This
+# targets the highest-severity unwraps (those in fallible APIs) and is stricter
+# than the lenient repo-wide `unwrap_used = "warn"`, hence `deny`.
+unwrap_in_result = "deny"
 print_stdout = "allow"  # CLI app
 print_stderr = "allow"  # CLI app
 
